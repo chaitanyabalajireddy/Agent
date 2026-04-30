@@ -1,9 +1,12 @@
-# Hello World Python Script
+# Hello World C++
 
-This project contains a simple Python script that prints `Hello, World!`.
+This is a simple C++ program that prints `Hello, World!`.
 
-## Run
+## Build and Run
+
+Using g++:
 
 ```bash
-python main.py
+g++ -o hello main.cpp
+./hello
 ```
