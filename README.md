@@ -1,6 +1,6 @@
-# Hello World Python Script
+# Hello World JavaScript
 
-This project contains a simple Python script that prints `Hello, World!`.
+This project contains a simple script that prints `Hello, World!`.
 
 ## Run
 
