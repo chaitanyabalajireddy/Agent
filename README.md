@@ -1,30 +1,48 @@
-# Minimal Next.js + TypeScript + Prisma Demo
+# Productivity Planner
 
-This is a minimal demo app using Next.js App Router with TypeScript and a sample Prisma schema.
+A minimal, deployment-ready Next.js app using TypeScript and Prisma schema setup.
 
-## Run locally
+## What this app does
 
-1. Install dependencies:
-   npm install
+This app is a simple Productivity Planner with a clean UI and two pages:
 
-2. Start development server:
-   npm run dev
+- **Home**: Shows app title, description, and summary cards:
+  - Total Focus Items
+  - Completed Today
+  - Pending Items
+- **Tasks**: Shows a task board with sample tasks and statuses.
 
-## Run with Docker
+## Client-side interactive buttons
 
-3. Build Docker image:
-   docker build -t minimal-next-prisma-demo .
+On the **Tasks** page, there are two functional browser-side buttons using React state only:
 
-4. Run container:
-   docker run -p 3000:3000 minimal-next-prisma-demo
+1. **Add Sample Task**: Adds a new sample task card.
+2. **Mark First Pending Complete**: Finds the first pending task and marks it completed.
 
-## Optional Prisma commands
+No backend calls or API routes are used for these interactions.
 
-If you want to run Prisma migration/generation locally, create a local `.env` file with:
+## Prisma note
 
-DATABASE_URL="file:./dev.db"
+The project includes a valid Prisma schema configured for **SQLite** with a `Task` model.
+The app UI does **not** connect to Prisma at runtime and does not require runtime database configuration.
 
-Then you can run:
+## Local setup
 
-- npx prisma generate
-- npx prisma migrate dev --name init
+```bash
+npm install
+npm run dev
+```
+
+## Docker
+
+Build image:
+
+```bash
+docker build -t productivity-planner .
+```
+
+Run container:
+
+```bash
+docker run -p 3000:3000 productivity-planner
+```
