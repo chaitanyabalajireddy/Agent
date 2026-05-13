@@ -1,15 +1,28 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { Metadata } from 'next';
+import React from 'react';
 
 export const metadata: Metadata = {
-  title: "Minimal Next.js + TypeScript + Prisma Demo",
-  description: "A minimal static demo with a sample Prisma schema."
+  title: 'Task Tracker',
+  description: 'A minimal static task tracker dashboard built with Next.js and Prisma.'
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body
+        style={{
+          margin: 0,
+          fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif',
+          backgroundColor: '#f7f8fa',
+          color: '#111827'
+        }}
+      >
+        {children}
+      </body>
     </html>
   );
 }

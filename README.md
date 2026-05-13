@@ -1,30 +1,66 @@
-# Minimal Next.js + TypeScript + Prisma Demo
+# Task Tracker (Next.js + TypeScript + Prisma)
 
-This is a minimal demo app using Next.js App Router with TypeScript and a sample Prisma schema.
+This is a minimal, deployment-ready Task Tracker web app built with Next.js App Router and TypeScript.
 
-## Run locally
+It provides a clean static dashboard UI that includes:
+- App title: **Task Tracker**
+- A short description
+- Three sample task cards
+- Task status labels (Pending, In Progress, Completed)
+- A summary section with total, completed, and pending task counts
+
+The project includes a Prisma schema configured for SQLite and is migration-ready.
+
+## Tech Stack
+- Next.js (App Router)
+- TypeScript
+- Prisma
+- SQLite (schema configuration)
+
+## Local Setup
 
 1. Install dependencies:
-   npm install
 
-2. Start development server:
-   npm run dev
+```bash
+npm install
+```
 
-## Run with Docker
+2. Run development server:
 
-3. Build Docker image:
-   docker build -t minimal-next-prisma-demo .
+```bash
+npm run dev
+```
 
-4. Run container:
-   docker run -p 3000:3000 minimal-next-prisma-demo
+3. Build for production:
 
-## Optional Prisma commands
+```bash
+npm run build
+```
 
-If you want to run Prisma migration/generation locally, create a local `.env` file with:
+4. Start production server:
 
-DATABASE_URL="file:./dev.db"
+```bash
+npm run start
+```
 
-Then you can run:
+The production server runs on `0.0.0.0:3000`.
 
-- npx prisma generate
-- npx prisma migrate dev --name init
+## Docker
+
+Build image:
+
+```bash
+docker build -t next-task-tracker-prisma .
+```
+
+Run container:
+
+```bash
+docker run --rm -p 3000:3000 next-task-tracker-prisma
+```
+
+## Prisma Note
+
+This app includes a SQLite Prisma schema (`prisma/schema.prisma`) and does not require runtime database configuration for the static UI.
+
+If you later want to run Prisma migrations locally, the schema is ready for that workflow.
