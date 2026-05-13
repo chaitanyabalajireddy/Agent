@@ -2,11 +2,14 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json ./
+COPY prisma ./prisma
+COPY next.config.js ./
+COPY tsconfig.json ./
+COPY src ./src
+COPY README.md ./
+
 RUN npm install
-
-COPY . .
-
 RUN npm run build
 
 EXPOSE 3000

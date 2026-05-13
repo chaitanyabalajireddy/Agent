@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { Metadata } from 'next';
+import React from 'react';
 
 export const metadata: Metadata = {
-  title: "Minimal Next.js + TypeScript + Prisma Demo",
-  description: "A minimal static demo with a sample Prisma schema."
+  title: 'Minimal Next.js Prisma App',
+  description: 'A minimal static Next.js page with Prisma setup'
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
       <body>{children}</body>

@@ -1,30 +1,56 @@
-# Minimal Next.js + TypeScript + Prisma Demo
+# Minimal Next.js + Prisma App
 
-This is a minimal demo app using Next.js App Router with TypeScript and a sample Prisma schema.
+A minimal deployment-ready Next.js app using TypeScript, App Router, and Prisma with SQLite.
 
-## Run locally
+## Prerequisites
 
-1. Install dependencies:
-   npm install
+- Node.js 20+
+- npm
 
-2. Start development server:
-   npm run dev
+## Install
 
-## Run with Docker
+```bash
+npm install
+```
 
-3. Build Docker image:
-   docker build -t minimal-next-prisma-demo .
+## Prisma
 
-4. Run container:
-   docker run -p 3000:3000 minimal-next-prisma-demo
+Generate Prisma client:
 
-## Optional Prisma commands
+```bash
+npx prisma generate
+```
 
-If you want to run Prisma migration/generation locally, create a local `.env` file with:
+## Development
 
-DATABASE_URL="file:./dev.db"
+```bash
+npm run dev
+```
 
-Then you can run:
+## Build
 
-- npx prisma generate
-- npx prisma migrate dev --name init
+```bash
+npm run build
+```
+
+## Start
+
+```bash
+npm run start
+```
+
+Runs on `0.0.0.0:3000`.
+
+## Docker
+
+Build image:
+
+```bash
+docker build -t minimal-nextjs-prisma-app .
+```
+
+Run container:
+
+```bash
+docker run -p 3000:3000 minimal-nextjs-prisma-app
+```
